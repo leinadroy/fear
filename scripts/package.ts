@@ -15,8 +15,12 @@ import { crc32, deflateRawSync } from 'node:zlib';
 const root = path.resolve(import.meta.dirname, '..');
 const out = path.join(root, 'dist', 'fear-hosting.zip');
 
-/** File di api/ yang tidak boleh ikut: config lokal & foto hasil upload lokal. */
-const EXCLUDE = [/^api\/config\.php$/, /^api\/storage\/uploads\/(?!\.gitkeep$)/];
+/** File di api/ yang tidak boleh ikut: config lokal, foto hasil upload lokal & log email debug. */
+const EXCLUDE = [
+	/^api\/config\.php$/,
+	/^api\/storage\/uploads\/(?!\.gitkeep$)/,
+	/^api\/storage\/mail\.log$/
+];
 
 function walk(dir: string, prefix = ''): { abs: string; name: string }[] {
 	return readdirSync(dir).flatMap((entry) => {
