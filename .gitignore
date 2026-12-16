@@ -21,3 +21,13 @@ Thumbs.db
 # Vite
 vite.config.js.timestamp-*
 vite.config.ts.timestamp-*
+
+# Foto & file upload aplikasi
+/uploads
+
+# PHP API
+/api/config.php
+/api/storage/uploads/*
+!/api/storage/uploads/.gitkeep
+/api/storage/mail.log
+/dist
